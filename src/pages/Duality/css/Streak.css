@@ -1,0 +1,74 @@
+.streak-card {
+    background: white;
+    padding: 2.5rem;
+    margin: 3rem auto;
+    border-radius: 1.25rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    max-width: 1000px;
+}
+
+.streak-header h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+}
+
+.streak-header .highlight {
+    color: #2563eb;
+}
+
+.streak-subtext {
+    color: #6b7280;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Horizontal scroll container */
+.streak-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding-bottom: 1rem;
+    scrollbar-width: none;
+}
+
+.streak-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.streak-circle {
+    min-width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #e5e7eb;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: all 0.2s ease-in-out;
+}
+
+.streak-circle.active {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* Progress bar under streak */
+.streak-progress {
+    width: 100%;
+    height: 6px;
+    background-color: #e5e7eb;
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.streak-bar {
+    height: 100%;
+    background-color: #2563eb;
+    transition: width 0.3s ease-in-out;
+}

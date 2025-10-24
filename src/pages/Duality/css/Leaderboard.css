@@ -1,0 +1,54 @@
+.leaderboard-container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 2rem auto;
+  background-color: #2a2a2a;
+  border-radius: 15px;
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  border: 1px solid #444;
+}
+
+.leaderboard-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  color: #d4d4d4;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #444;
+  font-size: 0.9rem;
+}
+
+.leaderboard-table thead th {
+  color: #a0a0a0;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-bottom: 1px solid #666;
+}
+
+.top-rank {
+  font-weight: bold;
+}
+
+.current-user {
+  background-color: rgba(55, 98, 255, 0.15);
+  border-left: 4px solid #3762ff;
+}
+
+.leaderboard-table tbody tr:hover {
+  background-color: #333;
+  transition: background-color 0.2s ease-in-out;
+}

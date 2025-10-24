@@ -1,0 +1,83 @@
+.question-of-the-day-container {
+    background-color: #2a2a2a;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    width: 80%;
+    margin: 2rem auto;
+    border: 1px solid #444;
+}
+
+.qotd-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    text-align: left;
+}
+
+.question-box {
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.question-text {
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+    font-size: 1rem;
+    color: #d4d4d4;
+    line-height: 1.6;
+}
+
+.qotd-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.qotd-action-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.streak-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #a0a0a0;
+    font-size: 0.9rem;
+}
+
+.streak-count {
+    font-weight: bold;
+    color: #4caf50;
+}
+
+.qotd-button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #3a3a3a;
+    color: #eff1f6bf;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.qotd-button:hover {
+    background-color: #4a4a4a;
+}
+
+.attempt-button {
+    background-color: #3762ff;
+    color: #fff;
+}
+
+.attempt-button:hover {
+    background-color: #2b4ed8;
+}
+
