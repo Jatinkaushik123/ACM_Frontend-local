@@ -394,7 +394,7 @@
 // }
 import React, { useState, useEffect, useRef } from "react"
 import EventCard from "./EventCard"
-// import { supabase } from '../../../../../Duality/dualityFrontend/src/supabaseClient';
+import { supabase } from '../../../supabaseClient';
 import {
   Calendar,
   Code,
