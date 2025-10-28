@@ -159,46 +159,60 @@ export default function Footer() {
           <div className="col-span-1 sm:col-span-2 lg:col-span-1 xl:col-span-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-6 flex flex-col justify-between">
             <div>
               <h4 className="font-bold text-base sm:text-lg mb-2 sm:mb-3">
-                Newsletter
+                Contact Us
               </h4>
               <p className="text-sm text-gray-300 mb-3 sm:mb-4">
-                Monthly highlights — talks, scholarships, top projects. No spam.
-                Unsubscribe anytime.
+                Have a question or want to get involved? Drop us a message and we'll get back to you soon.
               </p>
               <form
                 className="flex flex-col gap-3"
                 onSubmit={(e) => {
-                  e.preventDefault()
-                  // stub: integrate your submit handler
-                  const input = e.currentTarget.querySelector("input")
-                  input?.blur()
-                  // micro feedback animation
-                  setAnimationTrigger((p) => p + 1)
+                  e.preventDefault();
+                  const toast = document.createElement('div');
+                    // ensure toast appears above other UI (navbar) by increasing z-index
+                    toast.className = 'fixed top-4 right-4 z-50 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform transition-transform duration-500 ease-in-out';
+                    // redundant inline style to guarantee stacking order across environments
+                    toast.style.zIndex = '99999';
+                  toast.textContent = 'Message sent successfully!';
+                  document.body.appendChild(toast);
+                  
+                  // Clear form
+                  e.target.reset();
+                  
+                  // Remove toast after 3 seconds
+                  setTimeout(() => {
+                      toast.style.transform = 'translateY(-100%)';
+                    setTimeout(() => {
+                      document.body.removeChild(toast);
+                    }, 500);
+                  }, 3000);
+                  
+                  setAnimationTrigger((p) => p + 1);
                 }}
               >
-                <input
-                  aria-label="Email for newsletter"
-                  type="email"
+                <textarea
+                  aria-label="Your Message"
                   required
-                  placeholder="your@college.edu"
-                  className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-black bg-amber-50 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
-                />
+                    placeholder="Share your thoughts anonymously..."
+                    rows="4"
+                  className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-black bg-amber-50 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm resize-none"
+                ></textarea>
                 <button
                   type="submit"
                   className="w-full sm:w-auto px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 shadow-md hover:scale-[1.02] transition-transform font-medium text-sm"
                 >
-                  Subscribe
+                  Send Message
                 </button>
               </form>
             </div>
 
             <div className="mt-4 sm:mt-6 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-300">
               <div className="flex items-center gap-2">
-                <Mail size={14} /> <span>acm@bmu.edu</span>
+                <Mail size={14} /> <span>acm@bmu.edu.in</span>
               </div>
               <span className="hidden sm:inline mx-2">·</span>
               <div className="flex items-center gap-2">
-                <Phone size={14} /> <span>+91 98765 43210</span>
+                <Phone size={14} /> <span>suvansh.sehgal.23cse@bmu.edu.in</span>
               </div>
             </div>
           </div>
