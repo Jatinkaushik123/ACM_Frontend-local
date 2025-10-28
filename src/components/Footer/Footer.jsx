@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react"
+import { Link } from "react-router-dom"
 import { FaLinkedin, FaInstagram, FaYoutube, FaTwitter } from "react-icons/fa"
 import { Mail, Phone, MapPin } from "lucide-react"
-import Logo from "../../assets/logo.png" // adjust path if needed
+import Logo from "../../assets/logo.png"
 
 export default function Footer() {
   const [animationTrigger, setAnimationTrigger] = useState(0)
@@ -88,28 +89,33 @@ export default function Footer() {
             <nav className="flex-1">
               <ul className="space-y-2 sm:space-y-3 text-sm text-gray-200">
                 <li>
-                  <a href="#" className="hover:text-white transition block">
-                    About
-                  </a>
+                  <Link to="/" className="hover:text-white transition block">
+                    Home
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-white transition block">
+                  <Link to="/events" className="hover:text-white transition block">
                     Events
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-white transition block">
-                    Duality
-                  </a>
+                  <Link to="/blogs" className="hover:text-white transition block">
+                    Blogs
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-white transition block">
+                  <Link to="/team" className="hover:text-white transition block">
                     Team
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-white transition block">
-                    FAQ
+                  <Link to="/gallery" className="hover:text-white transition block">
+                    Gallery
+                  </Link>
+                </li>
+                <li>
+                  <a href="https://duality-acm.netlify.app" target="_blank" rel="noopener noreferrer" className="hover:text-white transition block">
+                    Duality →
                   </a>
                 </li>
               </ul>
@@ -121,24 +127,30 @@ export default function Footer() {
               Resources
             </h4>
             <ul className="space-y-2 sm:space-y-3 text-sm text-gray-200 flex-1">
-              <li>
-                <a href="#" className="hover:text-white transition block">
+              <li className="opacity-50 cursor-not-allowed">
+                <span className="block">
                   Documentation
-                </a>
+                  <span className="text-xs ml-2">(Coming Soon)</span>
+                </span>
               </li>
-              <li>
-                <a href="#" className="hover:text-white transition block">
+              <li className="opacity-50 cursor-not-allowed">
+                <span className="block">
                   Workshops
-                </a>
+                  <span className="text-xs ml-2">(Coming Soon)</span>
+                </span>
               </li>
-              <li>
-                <a href="#" className="hover:text-white transition block">
+              <li className="opacity-50 cursor-not-allowed">
+                <span className="block">
                   Projects
-                </a>
+                  <span className="text-xs ml-2">(Coming Soon)</span>
+                </span>
               </li>
               <li>
-                <a href="#" className="hover:text-white transition block">
-                  Community
+                <a href="https://chat.whatsapp.com/KnGb0s4aBnr8Whug9eFcHo" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   className="hover:text-white transition block">
+                  Join Community →
                 </a>
               </li>
             </ul>
@@ -197,7 +209,9 @@ export default function Footer() {
             </h4>
             <div className="flex flex-col gap-2 sm:gap-3">
               <a
-                href="#"
+                href="https://www.instagram.com/acm.bmu/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-3 text-sm text-gray-200 hover:text-white transition"
               >
                 <div className="p-1.5 sm:p-2 bg-white/8 rounded-md">
@@ -206,7 +220,9 @@ export default function Footer() {
                 <span>Instagram</span>
               </a>
               <a
-                href="#"
+                href="https://www.youtube.com/@ACMBMU"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-3 text-sm text-gray-200 hover:text-white transition"
               >
                 <div className="p-1.5 sm:p-2 bg-white/8 rounded-md">
@@ -215,7 +231,9 @@ export default function Footer() {
                 <span>YouTube</span>
               </a>
               <a
-                href="#"
+                href="https://www.linkedin.com/company/acm-bmu/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-3 text-sm text-gray-200 hover:text-white transition"
               >
                 <div className="p-1.5 sm:p-2 bg-white/8 rounded-md">
@@ -224,7 +242,9 @@ export default function Footer() {
                 <span>LinkedIn</span>
               </a>
               <a
-                href="#"
+                href="https://twitter.com/acm_bmu"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-3 text-sm text-gray-200 hover:text-white transition"
               >
                 <div className="p-1.5 sm:p-2 bg-white/8 rounded-md">
