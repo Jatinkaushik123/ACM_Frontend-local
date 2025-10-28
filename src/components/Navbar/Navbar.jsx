@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom"
 export default function Navbar({
   links = [],
   logo = { href: "/", src: "", alt: "Logo" },
-  buttons = [{ href: "/duality", text: "Duality", type: "primary" }],
+  buttons = [{ href: "https://duality-acm.netlify.app/", text: "Duality", type: "primary" }],
 }) {
   const [isExpanded, setIsExpanded] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
