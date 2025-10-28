@@ -350,7 +350,7 @@ import { useState, useEffect } from 'react';
 import './Blogs.css';
 import BlogCard from '../../components/Blogs/blog-card.jsx';
 import { Search, ExternalLink, Calendar, Clock, User, BookOpen, TrendingUp, Award } from 'lucide-react';
-import { supabase } from '../../supabaseClient'
+// import { supabase } from '../../../../Duality/dualityFrontend/src/supabaseClient'
 
 export default function Blogs() {
   const [searchTerm, setSearchTerm] = useState('');

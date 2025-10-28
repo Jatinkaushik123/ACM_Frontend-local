@@ -374,7 +374,7 @@ import { useState, useRef, useEffect, useCallback } from "react"
 import { ChevronLeft, ChevronRight, Tag } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useNavigate } from "react-router-dom"
-import { supabase } from '../../../supabaseClient'
+// import { supabase } from '../../../../../Duality/dualityFrontend/src/supabaseClient'
 
 const tagColors = {
   Technology: "bg-blue-50 text-blue-700",

@@ -69,14 +69,14 @@ export default function Footer() {
           </div>
 
           {/* certification / partner badges (responsive) */}
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-3 w-full sm:w-auto">
+          {/* <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-3 w-full sm:w-auto">
             <div className="px-2 sm:px-3 py-1.5 sm:py-2 bg-white/8 backdrop-blur-sm border border-white/10 rounded-full text-xs font-semibold whitespace-nowrap">
               ACM INDIA
             </div>
             <div className="px-2 sm:px-3 py-1.5 sm:py-2 bg-white/8 backdrop-blur-sm border border-white/10 rounded-full text-xs font-semibold whitespace-nowrap">
               Partner: College Council
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Middle: main link grid inside subtle glass cards */}
@@ -115,7 +115,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <a href="https://duality-acm.netlify.app" target="_blank" rel="noopener noreferrer" className="hover:text-white transition block">
-                    Duality →
+                    Duality
                   </a>
                 </li>
               </ul>
@@ -150,7 +150,7 @@ export default function Footer() {
                    target="_blank" 
                    rel="noopener noreferrer" 
                    className="hover:text-white transition block">
-                  Join Community →
+                  Join Community
                 </a>
               </li>
             </ul>
@@ -264,7 +264,7 @@ export default function Footer() {
               <div className="text-sm">
                 <div>© {new Date().getFullYear()} ACM BMU</div>
                 <div className="text-xs text-gray-400">
-                  All rights reserved • Built with purpose
+                  All rights reserved
                 </div>
               </div>
             </div>
