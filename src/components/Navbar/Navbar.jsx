@@ -149,25 +149,32 @@ export default function Navbar({
       >
         <nav className="w-full px-6">
           <ul className="flex flex-col items-center gap-6 mb-6">
-            {links.map((link, i) => (
-              <li
-                key={link.name}
-                style={{ transitionDelay: `${100 + i * 80}ms` }}
-                className={`transform transition-all duration-500 ${
-                  isMobileMenuOpen
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-6"
-                }`}
-              >
-                <Link
-                  to={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-2xl font-semibold text-black hover:text-gray-700"
+            {links.map((link, i) => {
+              const isActive = location.pathname === link.href
+              return (
+                <li
+                  key={link.name}
+                  style={{ transitionDelay: `${100 + i * 80}ms` }}
+                  className={`transform transition-all duration-500 ${
+                    isMobileMenuOpen
+                      ? "opacity-100 translate-y-0"
+                      : "opacity-0 translate-y-6"
+                  }`}
                 >
-                  {link.name}
-                </Link>
-              </li>
-            ))}
+                  <Link
+                    to={link.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`text-2xl font-semibold transition ${
+                      isActive 
+                        ? "text-gray-700" 
+                        : "text-black hover:text-gray-700"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
 
           <div className="flex flex-col gap-3 font-bold justify-center items-center">
@@ -194,22 +201,24 @@ export default function Navbar({
 }
 
 function NavLink({ link, isWhite }) {
+  const location = useLocation()
+  const isActive = location.pathname === link.href
+  
   return (
     <Link
       to={link.href}
       className={`relative font-bold text-base transition
         ${
           isWhite
-            ? "text-white hover:text-gray-200"
-            : "text-black hover:text-gray-700"
+            ? isActive 
+              ? "text-gray-200" 
+              : "text-white hover:text-gray-200"
+            : isActive
+              ? "text-gray-700"
+              : "text-black hover:text-gray-700"
         }`}
     >
       {link.name}
-      <span
-        className={`absolute left-0 bottom-0 h-[2px] w-full origin-left scale-x-0 transition-transform duration-300 ${
-          isWhite ? "bg-white" : "bg-black"
-        } hover:scale-x-100`}
-      />
     </Link>
   )
 }
