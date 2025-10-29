@@ -5,12 +5,12 @@ import TeamCard from '../../components/Team/TeamCard';
 const teamData = [
   // Club Mentors
   {
-    name: "Devanjali Reulan",
+    name: "Devanjali Relan",
     role: "Club Mentor",
     description: "Guiding ideas from vision to reality",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/image-3.png",
     linkedinUrl: "#",
-    mailUrl: "mailto:devanjali.reulan@example.com",
+    mailUrl: "mailto:devanjali.relan@bmu.edu.in",
     level: "mentor",
     department: "Faculty"
   },
@@ -20,7 +20,7 @@ const teamData = [
     description: "Cultivating excellence through guidance",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/image-4.png",
     linkedinUrl: "#",
-    mailUrl: "mailto:nishta.puthela@example.com",
+    mailUrl: "mailto:nishta.puthela@bmu.edu.in",
     level: "mentor",
     department: "Faculty"
   },
@@ -31,7 +31,7 @@ const teamData = [
     description: "His one move feels like the first line of a story you'll tell later",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9908.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:suvansh.sehgal@example.com",
+    mailUrl: "mailto:suvansh.sehgal.23cse@bmu.edu.in",
     level: "leadership",
     department: "Leadership"
   },
@@ -41,7 +41,7 @@ const teamData = [
     description: "The Chaos Coordinator",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9911-1.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:mehak.bhardwaj@example.com",
+    mailUrl: "mailto:mehak.bhardwaj.24cse@bmu.edu.in",
     level: "leadership",
     department: "Leadership"
   },
@@ -52,7 +52,7 @@ const teamData = [
     description: "ROI on drama = Zero, so why invest?",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9941.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:tanmay.gupta@example.com",
+    mailUrl: "mailto:tanmay.gupta.23cse@bmu.edu.in",
     level: "OG",
     department: "Finance"
   },
@@ -62,7 +62,7 @@ const teamData = [
     description: "Senior rep? Nah, she's the mic-drop at ACM BMU",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/image-6.png",
     linkedinUrl: "#",
-    mailUrl: "mailto:sejal.gupta@example.com",
+    mailUrl: "mailto:sejal.gupta.23cse@bmu.edu.in",
     level: "OG",
     department: "Operations"
   },
@@ -72,7 +72,7 @@ const teamData = [
     description: "Minutes of meeting? More like seconds of Jugaad",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/image-7.png",
     linkedinUrl: "#",
-    mailUrl: "mailto:vanshita.mehta@example.com",
+    mailUrl: "mailto:vanshita.mehta.23cse@bmu.edu.in",
     level: "OG",
     department: "Operations"
   },
@@ -82,7 +82,7 @@ const teamData = [
     description: "With great power comes great commit history",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/image-5.png",
     linkedinUrl: "#",
-    mailUrl: "mailto:gaurav.ghosh@example.com",
+    mailUrl: "mailto:gaurav.ghosh.23cse@bmu.edu.in",
     level: "OG",
     department: "Technical"
   },
@@ -92,7 +92,7 @@ const teamData = [
     description: "Turning curiosity into algorithms",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9931.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:namandeep.singh@example.com",
+    mailUrl: "mailto:namandeep.singh.24cse@bmu.edu.in",
     level: "executive",
     department: "Technical"
   },
@@ -102,7 +102,7 @@ const teamData = [
     description: "Where creativity meets code, that's where I play.",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9904.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:mehul.vig@example.com",
+    mailUrl: "mailto:mehul.vig.24cse@bmu.edu.in",
     level: "executive",
     department: "Technical"
   },
@@ -112,7 +112,7 @@ const teamData = [
     description: "Expectations end here",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9925.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:vedansh.mathur@example.com",
+    mailUrl: "mailto:vedansh.mathur.24cse@bmu.edu.in",
     level: "executive",
     department: "Operations"
   },
@@ -122,7 +122,7 @@ const teamData = [
     description: "Where planning meets perfection",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9918.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:vanshika.singh@example.com",
+    mailUrl: "mailto:vanshika.singh.24cse@bmu.edu.in",
     level: "executive",
     department: "Operations"
   },
@@ -132,7 +132,7 @@ const teamData = [
     description: "Precision.Reliability,Results",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9940.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:roushan.singh@example.com",
+    mailUrl: "mailto:roushan.singh.24cse@bmu.edu.in",
     level: "executive",
     department: "Operations"
   },
@@ -142,7 +142,7 @@ const teamData = [
     description: "Bridging minds and mics - making ideas unforgettable.",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9923.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:manasvi.bansal@example.com",
+    mailUrl: "mailto:manasvi.bansal.24cse@bmu.edu.in",
     level: "executive",
     department: "Education"
   },
@@ -152,7 +152,7 @@ const teamData = [
     description: "Crafting knowledge through hands-on experiences",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9929.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:harshul.saini@example.com",
+    mailUrl: "mailto:harshul.saini.24cse@bmu.edu.in",
     level: "executive",
     department: "Education"
   },
@@ -162,7 +162,7 @@ const teamData = [
     description: "Designing ideas into reality.",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9936-1.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:parth.bansal@example.com",
+    mailUrl: "mailto:parth.bansal.24cse@bmu.edu.in",
     level: "executive",
     department: "Creative"
   },
@@ -172,7 +172,7 @@ const teamData = [
     description: "Creating beyond the obvious.",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9937.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:ved.khandelwal@example.com",
+    mailUrl: "mailto:ved.khandelwal.24cse@bmu.edu.in",
     level: "executive",
     department: "Creative"
   },
@@ -182,7 +182,7 @@ const teamData = [
     description: "Crafting stories that resonate and inspire",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9920.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:parth.sharma@example.com",
+    mailUrl: "mailto:parth.sharma.24cse@bmu.edu.in",
     level: "executive",
     department: "Creative"
   },
@@ -192,7 +192,7 @@ const teamData = [
     description: "I turn chaos into cinematic gold",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9916.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:rishika.bhati@example.com",
+    mailUrl: "mailto:rishika.bhati.24cse@bmu.edu.in",
     level: "executive",
     department: "Creative"
   },
@@ -202,7 +202,7 @@ const teamData = [
     description: "Building bridges between innovation and impact",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9943.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:neha@example.com",
+    mailUrl: "mailto:neha.24cse@bmu.edu.in",
     level: "executive",
     department: "Marketing"
   },
@@ -212,7 +212,7 @@ const teamData = [
     description: "Where content meets clarity",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9946.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:sneha.gupta@example.com",
+    mailUrl: "mailto:sneha.gupta.24cse@bmu.edu.in",
     level: "executive",
     department: "Marketing"
   },
@@ -222,7 +222,7 @@ const teamData = [
     description: "From Scrolls to Strategy",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9933.jpg?w=2046",
     linkedinUrl: "#",
-    mailUrl: "mailto:manish.sihag@example.com",
+    mailUrl: "mailto:manish.sihag.24cse@bmu.edu.in",
     level: "executive",
     department: "Marketing"
   },
