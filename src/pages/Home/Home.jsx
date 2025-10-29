@@ -205,7 +205,7 @@ export default function Home() {
             className="w-full max-w-4xl px-4"
           >
             <img
-              src="https://acmbmu.com/assets/dl-BfEmwlnM.webp"
+              src="https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/10/dl-copy.webp?w=2048"
               alt="ACM BMU Student Library"
               className="w-full rounded-2xl sm:rounded-3xl shadow-2xl transition-transform duration-300 hover:scale-105"
             />
