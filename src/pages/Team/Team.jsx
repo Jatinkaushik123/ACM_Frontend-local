@@ -54,7 +54,7 @@ const teamData = [
     linkedinUrl: "#",
     mailUrl: "mailto:tanmay.gupta.23cse@bmu.edu.in",
     level: "OG",
-    department: "Finance"
+    department: "Treasurer"
   },
   {
     name: "Sejal Gupta",
@@ -64,7 +64,7 @@ const teamData = [
     linkedinUrl: "#",
     mailUrl: "mailto:sejal.gupta.23cse@bmu.edu.in",
     level: "OG",
-    department: "Operations"
+    department: "Membership Chair"
   },
   {
     name: "Vanshita Mehta",
@@ -74,7 +74,7 @@ const teamData = [
     linkedinUrl: "#",
     mailUrl: "mailto:vanshita.mehta.23cse@bmu.edu.in",
     level: "OG",
-    department: "Operations"
+    department: "Club Secretary"
   },
   {
     name: "Gaurav Ghosh",
@@ -84,7 +84,7 @@ const teamData = [
     linkedinUrl: "#",
     mailUrl: "mailto:gaurav.ghosh.23cse@bmu.edu.in",
     level: "OG",
-    department: "Technical"
+    department: "Webmaster"
   },
   {
     name: "Namandeep Singh",
