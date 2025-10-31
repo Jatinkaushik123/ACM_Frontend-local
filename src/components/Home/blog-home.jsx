@@ -5,7 +5,7 @@ export default function BlogHome() {
   const navigate = useNavigate();
 
   const handleBlogClick = () => {
-    navigate('/https://medium.com/@acm_63296');
+    navigate('https://medium.com/@acm_63296');
   };
     return (
       <div className="py-16 bg-white">
