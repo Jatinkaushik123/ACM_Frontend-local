@@ -14,7 +14,7 @@ const teamData = [
     mailUrl: "mailto:devanjali.reulan@example.com",
   },
   {
-    name: "Nishta Puthela",
+    name: "Nishtha Phutela",
     role: "Club Mentor",
     description: "Cultivating excellence through guidance",
     src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/image-4.png",
