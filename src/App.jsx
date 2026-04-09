@@ -6,7 +6,6 @@ import Navbar from "./components/Navbar/Navbar.jsx"
 import Home from "./pages/Home/Home.jsx"
 import Events from "./pages/Events/Events.jsx"
 import Blogs from "./pages/Blogs/Blogs.jsx"
-import Duality from "./pages/Duality/Duality.jsx"
 import Team from "./pages/Team/Team.jsx"
 import Gallery from "./pages/Gallery/Gallery.jsx"
 import Footer from "./components/Footer/Footer.jsx"
@@ -23,7 +22,7 @@ function ScrollToTop() {
   return null;
 }
 
-function AppContent({ logo, classname, button, links }) {
+function AppContent({ logo, classname, buttons, links }) {
   const location = useLocation()
   const isHome = location.pathname === "/"
   const isLogin = location.pathname === "/login"
@@ -35,7 +34,7 @@ function AppContent({ logo, classname, button, links }) {
         <Navbar
           logo={logo}
           className={classname}
-          button={button}
+          buttons={buttons}
           links={links}
         />
       )}
@@ -71,7 +70,13 @@ function App() {
   ]
 
   const logo = { src: "acmlogo.png", alt: "ACM Logo", href: "/" }
-  const button = { text: "Duality", href: "/duality" }
+  const buttons = [
+    {
+      text: "Duality",
+      href: "https://duality-frontend-six.vercel.app/",
+      type: "primary",
+    },
+  ]
   const classname = "bg-white shadow-md"
 
   const handlePreloaderComplete = () => {
@@ -87,7 +92,7 @@ function App() {
             <AppContent
               logo={logo}
               classname={classname}
-              button={button}
+              buttons={buttons}
               links={links}
             />
           </BrowserRouter>
@@ -101,7 +106,7 @@ function App() {
       <AppContent
         logo={logo}
         classname={classname}
-        button={button}
+        buttons={buttons}
         links={links}
       />
     </BrowserRouter>

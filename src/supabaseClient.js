@@ -1,20 +1,24 @@
 // src/supabaseClient.js
 import { createClient } from '@supabase/supabase-js'
 
-// Use the correct environment variable names
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL 
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY 
 
-// Validate Supabase configuration
-if (!supabaseUrl || supabaseUrl === 'undefined') {
-  console.error('❌ Supabase URL is not configured. Please set VITE_SUPABASE_URL in your .env file');
-  throw new Error('Supabase URL is required');
+const hasValidConfig =
+  !!supabaseUrl &&
+  !!supabaseAnonKey &&
+  supabaseUrl !== 'undefined' &&
+  supabaseAnonKey !== 'undefined'
+
+if (!hasValidConfig) {
+  console.warn(
+    'Supabase env vars are missing. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to enable auth features.'
+  )
 }
 
-if (!supabaseAnonKey || supabaseAnonKey === 'undefined') {
-  console.error('❌ Supabase Anon Key is not configured. Please set VITE_SUPABASE_ANON_KEY in your .env file');
-  throw new Error('Supabase Anon Key is required');
-}
+export const supabase = hasValidConfig
+  ? createClient(supabaseUrl, supabaseAnonKey)
+  : null
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+export const isSupabaseConfigured = hasValidConfig
 
