@@ -1,0 +1,151 @@
+/* Team page cards: each tagline is a speech bubble in the member's team colour */
+.crew-row {
+  --card: 260px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 72px;
+  max-width: 924px; /* three cards per row */
+  margin-inline: auto;
+}
+
+.crew-row--featured {
+  --card: 310px;
+}
+
+.crew-card {
+  --navy: #041a48;
+  width: min(var(--card), 100%);
+  color: var(--navy);
+}
+
+.crew-stage {
+  position: relative;
+}
+
+.crew-row--featured .crew-stage {
+  padding-bottom: 26px;
+}
+
+.crew-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  object-fit: cover;
+  object-position: 50% 0;
+  background: #111;
+  border-radius: 28px 28px 28px 6px;
+}
+
+/* Anchored to the bottom so long taglines grow up over the photo and names stay level */
+.crew-quote {
+  position: absolute;
+  left: 12px;
+  right: -14px;
+  bottom: -12px;
+  margin: 0;
+  padding: 13px 16px 14px;
+  border-radius: 18px;
+  background: var(--team);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.42;
+  transform-origin: 40px 0;
+}
+
+.crew-quote::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 26px;
+  width: 26px;
+  height: 16px;
+  background: inherit;
+  clip-path: polygon(0 100%, 100% 100%, 78% 0);
+}
+
+.crew-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 16px;
+  padding-left: 2px;
+}
+
+.crew-name {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.crew-role {
+  margin: 3px 0 0;
+  color: #51607f;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.crew-links {
+  display: flex;
+  flex-shrink: 0;
+  margin: -8px -9px 0 0;
+}
+
+.crew-links a {
+  color: #7a88a3;
+  padding: 11px 9px;
+  border-radius: 10px;
+}
+
+.crew-links a:hover,
+.crew-links a:focus-visible {
+  color: var(--navy);
+  background: #e6f3fb;
+}
+
+.crew-links a:focus-visible {
+  outline: 3px solid #2c9fd9;
+  outline-offset: -1px;
+}
+
+.crew-row--featured .crew-quote {
+  left: 20px;
+  right: -8px;
+  bottom: 0;
+  font-size: 15.5px;
+}
+
+.crew-row--featured .crew-name {
+  font-size: 23px;
+}
+
+@media (max-width: 640px) {
+  .crew-row {
+    --card: 310px;
+    row-gap: 56px;
+  }
+}
+
+/* With a mouse, executive bubbles stay hidden until you point at (or tab to) a card.
+   Touch screens have no hover, so they always show there. */
+@media (hover: hover) {
+  .crew-row:not(.crew-row--featured) .crew-quote {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  .crew-row:not(.crew-row--featured) .crew-card:hover .crew-quote,
+  .crew-row:not(.crew-row--featured) .crew-card:focus-within .crew-quote {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crew-quote {
+    transition: opacity 0.15s ease-out, transform 0.22s cubic-bezier(0.3, 1.4, 0.6, 1);
+  }
+}

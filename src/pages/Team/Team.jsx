@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Users, Mail, Linkedin, Award, Trophy, Star, Crown } from 'lucide-react';
 import TeamCard from '../../components/Team/TeamCard';
+import './Team.css';
 
 // Team photos are in the public "team-photos" bucket in Supabase Storage
 const TEAM_PHOTOS_URL = 'https://oppkbosnakfudulvxuwm.supabase.co/storage/v1/object/public/team-photos';
@@ -201,49 +202,58 @@ const teamData = [
   },
 ];
 
-const TeamMemberCard = ({ member, index }) => {
+// One colour per team, used for the speech bubble
+const TEAM_COLORS = {
+  Faculty: '#c3d4f7',
+  Leadership: '#ffc53d',
+  Technical: '#4db5ea',
+  Operations: '#bcabf7',
+  Creative: '#ff9b85',
+  Education: '#f7a9cf',
+  Treasurer: '#c8de6e',
+  Marketing: '#7fd6a4',
+};
+
+const TeamMemberCard = ({ member }) => {
+  const hasLinkedin = member.linkedinUrl && member.linkedinUrl !== '#';
+
   return (
-    <div
-      className="group bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-slate-200 hover:border-slate-300 transform hover:-translate-y-1"
-      style={{
-        animationDelay: `${index * 0.1}s`,
-        animation: "fadeInUp 0.6s ease-out forwards",
-      }}
+    <article
+      className="crew-card"
+      style={{ '--team': TEAM_COLORS[member.department] || '#4db5ea' }}
     >
-      <div className="relative mb-4">
+      <div className="crew-stage">
         <img
           src={member.src}
           alt={member.name}
-          className="w-32 h-32 rounded-full mx-auto object-cover border-4 border-white shadow-lg group-hover:border-blue-100 transition-all duration-300"
+          className="crew-photo"
+          loading="lazy"
         />
+        <p className="crew-quote">{member.description}</p>
       </div>
 
-      <div className="text-center space-y-2">
-        <h3 className="text-lg font-bold text-slate-800">{member.name}</h3>
-        <p className="text-blue-600 font-semibold text-sm">{member.role}</p>
-        <p className="text-slate-600 text-sm leading-relaxed">
-          {member.description}
-        </p>
-        <div className="bg-slate-100 text-slate-700 text-xs px-3 py-1 rounded-full inline-block">
-          {member.department}
+      <div className="crew-info">
+        <div>
+          <h3 className="crew-name">{member.name}</h3>
+          <p className="crew-role">{member.role}</p>
+        </div>
+        <div className="crew-links">
+          <a href={member.mailUrl} aria-label={`Email ${member.name}`}>
+            <Mail size={18} />
+          </a>
+          {hasLinkedin && (
+            <a
+              href={member.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${member.name} on LinkedIn`}
+            >
+              <Linkedin size={18} />
+            </a>
+          )}
         </div>
       </div>
-
-      <div className="flex justify-center space-x-3 mt-4 pt-4 border-t border-slate-100">
-        <a
-          href={member.mailUrl}
-          className="p-2 bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 rounded-lg transition-all duration-200"
-        >
-          <Mail size={16} />
-        </a>
-        <a
-          href={member.linkedinUrl}
-          className="p-2 bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-600 rounded-lg transition-all duration-200"
-        >
-          <Linkedin size={16} />
-        </a>
-      </div>
-    </div>
+    </article>
   )
 }
 
@@ -307,17 +317,13 @@ const Team = () => {
 
         {/* Faculty Mentors */}
         {mentors.length > 0 && (
-          <div className="mb-12">
+          <div className="mb-20">
             <h2 className="text-3xl font-bold text-slate-800 mb-8 text-center">
               Faculty Mentors
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {mentors.map((member, index) => (
-                <TeamMemberCard
-                  key={member.name}
-                  member={member}
-                  index={index}
-                />
+            <div className="crew-row crew-row--featured">
+              {mentors.map((member) => (
+                <TeamMemberCard key={member.name} member={member} />
               ))}
             </div>
           </div>
@@ -325,17 +331,13 @@ const Team = () => {
 
         {/* Leadership */}
         {leadership.length > 0 && (
-          <div className="mb-12">
+          <div className="mb-20">
             <h2 className="text-3xl font-bold text-slate-800 mb-8 text-center">
               Leadership Team
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {leadership.map((member, index) => (
-                <TeamMemberCard
-                  key={member.name}
-                  member={member}
-                  index={index}
-                />
+            <div className="crew-row crew-row--featured">
+              {leadership.map((member) => (
+                <TeamMemberCard key={member.name} member={member} />
               ))}
             </div>
           </div>
@@ -343,19 +345,15 @@ const Team = () => {
 
         {/* OGs (Original Members) */}
         {ogs.length > 0 && (
-          <div className="mb-12">
+          <div className="mb-20">
             <div className="text-center mb-8">
               <h2 className="text-3xl font-bold text-slate-800 mb-4">
                 The OGs
               </h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {ogs.map((member, index) => (
-                <TeamMemberCard
-                  key={member.name}
-                  member={member}
-                  index={index}
-                />
+            <div className="crew-row">
+              {ogs.map((member) => (
+                <TeamMemberCard key={member.name} member={member} />
               ))}
             </div>
           </div>
@@ -363,35 +361,18 @@ const Team = () => {
 
         {/* Executive Team */}
         {executives.length > 0 && (
-          <div className="mb-12">
+          <div className="mb-20">
             <h2 className="text-3xl font-bold text-slate-800 mb-8 text-center">
               Executive Team
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {executives.map((member, index) => (
-                <TeamMemberCard
-                  key={member.name}
-                  member={member}
-                  index={index}
-                />
+            <div className="crew-row">
+              {executives.map((member) => (
+                <TeamMemberCard key={member.name} member={member} />
               ))}
             </div>
           </div>
         )}
       </div>
-
-      <style jsx>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </div>
   )
 }
