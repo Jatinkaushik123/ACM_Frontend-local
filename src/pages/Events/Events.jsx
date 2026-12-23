@@ -2,7 +2,7 @@ import React from "react"
 import "../Events/Events.css"
 import AboutEvent from "../../components/Events/eventsPage/AboutEvent"
 import EventDisplay from "../../components/Events/eventsPage/EventDisplay"
-import EventUpcoming from "../../components/Events/eventsPage/EventUpcoming"
+import EventHighlight from "../../components/Events/eventsPage/EventHighlight"
 import { Calendar, Users, Trophy, Lightbulb } from "lucide-react"
 
 export default function Events() {
@@ -17,7 +17,7 @@ export default function Events() {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Featured Event */}
         <section className="mt-16 mb-20">
-          <EventUpcoming />
+          <EventHighlight />
         </section>
 
         {/* Events Section Header */}
