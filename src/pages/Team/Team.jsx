@@ -2,229 +2,202 @@ import React, { useState, useEffect } from 'react';
 import { Search, Users, Mail, Linkedin, Award, Trophy, Star, Crown } from 'lucide-react';
 import TeamCard from '../../components/Team/TeamCard';
 
+// Team photos are in the public "team-photos" bucket in Supabase Storage
+const TEAM_PHOTOS_URL = 'https://oppkbosnakfudulvxuwm.supabase.co/storage/v1/object/public/team-photos';
+
 const teamData = [
   // Club Mentors
   {
-    name: "Devanjali Relan",
+    name: "Nishtha Phutela",
     role: "Club Mentor",
-    description: "Guiding ideas from vision to reality",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/image-3.png",
-    linkedinUrl: "#",
-    mailUrl: "mailto:devanjali.relan@bmu.edu.in",
+    description: "Cultivating excellence through guidance",
+    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/image-4.png",
+    linkedinUrl: "https://www.linkedin.com/in/nishtha-phutela-9a1a8a36/",
+    mailUrl: "mailto:nishtha.phutela@bmu.edu.in",
     level: "mentor",
     department: "Faculty"
   },
   {
-    name: "Nishta Puthela",
+    name: "Shilpa Mahajan",
     role: "Club Mentor",
-    description: "Cultivating excellence through guidance",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/image-4.png",
-    linkedinUrl: "#",
-    mailUrl: "mailto:nishta.puthela@bmu.edu.in",
+    description: "Guiding ideas from vision to reality",
+    src: `${TEAM_PHOTOS_URL}/shilpa-mahajan.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/shilpa-mahajan-a56745140/",
+    mailUrl: "mailto:shilpa.mahajan@bmu.edu.in",
     level: "mentor",
     department: "Faculty"
   },
   // President and Vice-President
   {
-    name: "Suvansh Sehgal",
+    name: "Namandeep Singh",
     role: "President",
-    description: "His one move feels like the first line of a story you'll tell later",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9908.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:suvansh.sehgal.23cse@bmu.edu.in",
+    description: "Captain of the Ship!",
+    src: `${TEAM_PHOTOS_URL}/namandeep-singh.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/namandeepsingh0044/",
+    mailUrl: "mailto:namandeep.singh.24cse@bmu.edu.in",
     level: "leadership",
     department: "Leadership"
   },
   {
-    name: "Mehak Bhardwaj",
+    name: "Ashish Agrawal",
     role: "Vice-President",
-    description: "The Chaos Coordinator",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9911-1.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:mehak.bhardwaj.24cse@bmu.edu.in",
+    description: "Mera tension level isliye high hai, kyunki baaki team ka chill level Pro Max hai!",
+    src: `${TEAM_PHOTOS_URL}/ashish-agrawal.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/ashishagrawal815/",
+    mailUrl: "mailto:ashish.agrawal.25cse@bmu.edu.in",
     level: "leadership",
     department: "Leadership"
   },
   // Executive Team
   {
-    name: "Tanmay Gupta",
-    role: "Treasurer",
-    description: "ROI on drama = Zero, so why invest?",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9941.jpg?w=2046",
+    name: "Jatin Kaushik",
+    role: "Technical",
+    description: "Knows everything. Does nothing. Sleeps like it's a full-time job!",
+    src: `${TEAM_PHOTOS_URL}/jatin-kaushik.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/jatin-kaushik-bmu/",
+    mailUrl: "mailto:jatin.kaushik.25cse@bmu.edu.in",
+    level: "executive",
+    department: "Technical"
+  },
+  {
+    name: "Manas Sharma",
+    role: "Technical",
+    description: "Talent itna hai ki mera khudka CPU overheat ho jata hai.",
+    src: `${TEAM_PHOTOS_URL}/manas-sharma.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/manas-sharma--/",
+    mailUrl: "mailto:manas.sharma.25cse@bmu.edu.in",
+    level: "executive",
+    department: "Technical"
+  },
+  {
+    name: "Avi Shukla",
+    role: "Operations",
+    description: "Biceps ka size aur Code ka logic—dono ekdam Solid & Unbreakable hain.",
+    src: `${TEAM_PHOTOS_URL}/avi-shukla.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/avi-shukla-ba24a6213/",
+    mailUrl: "mailto:avi.shukla.25cse@bmu.edu.in",
+    level: "executive",
+    department: "Operations"
+  },
+  {
+    name: "Mahi Goyal",
+    role: "Operations",
+    description: "Problem kitni bhi badi ho, Operations execution ek chutki me sorted!",
+    src: `${TEAM_PHOTOS_URL}/mahi-goyal.jpg`,
     linkedinUrl: "#",
-    mailUrl: "mailto:tanmay.gupta.23cse@bmu.edu.in",
-    level: "OG",
+    mailUrl: "mailto:mahi.goyal.25ece@bmu.edu.in",
+    level: "executive",
+    department: "Operations"
+  },
+  {
+    name: "Khush Raghav",
+    role: "Operations",
+    description: "Think clear. Take charge. Deliver 100%",
+    src: `${TEAM_PHOTOS_URL}/khush-raghav.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/khush-raghav-146910363/",
+    mailUrl: "mailto:khush.raghav.25cse@bmu.edu.in",
+    level: "executive",
+    department: "Operations"
+  },
+  {
+    name: "Krishnanshu Singh",
+    role: "Design",
+    description: "Day Scholar bas ID card pe likha hai, baaki life toh Hostel me hi kat-ti hai!",
+    src: `${TEAM_PHOTOS_URL}/krishnanshu-singh.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/krishnanshu-singh-foujdar/",
+    mailUrl: "mailto:krishnanshu.singh.25cse@bmu.edu.in",
+    level: "executive",
+    department: "Creative"
+  },
+  {
+    name: "Arzoo Dahiya",
+    role: "Content",
+    description: "Problem laao, 5 minute me content, ideas, aur solution teeno hand-to-hand ready!",
+    src: `${TEAM_PHOTOS_URL}/arzoo-dahiya.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/arzoo-dahiya/",
+    mailUrl: "mailto:arzoo.dahiya.25cse@bmu.edu.in",
+    level: "executive",
+    department: "Creative"
+  },
+  {
+    name: "Devanshi Gambhir",
+    role: "Workshop & PR",
+    description: "VIP Speakers se leke top Judges tak sabka jugad hai... bas camera meri taraf mat ghumaana!!",
+    src: `${TEAM_PHOTOS_URL}/devanshi-gambhir.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/devanshi-gambhir-22a325391/",
+    mailUrl: "mailto:devanshi.gambhir.25cse@bmu.edu.in",
+    level: "executive",
+    department: "Education"
+  },
+  {
+    name: "Shriya Kukreja",
+    role: "Workshop & PR",
+    description: "Offline meeting? Error 404: Attendance not found!",
+    src: `${TEAM_PHOTOS_URL}/shriya-kukreja.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/shriya-kukreja/",
+    mailUrl: "mailto:shriya.kukreja.25cse@bmu.edu.in",
+    level: "executive",
+    department: "Education"
+  },
+  {
+    name: "Akshat Goyal",
+    role: "Treasurer",
+    description: "Code ka logic ho ya Club ka Budget... dono me mera full control hai!!",
+    src: `${TEAM_PHOTOS_URL}/akshat-goyal.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/akshat-goyal-761069353/",
+    mailUrl: "mailto:akshat.goyal.25cse@bmu.edu.in",
+    level: "executive",
     department: "Treasurer"
   },
   {
-    name: "Sejal Gupta",
-    role: "Senior Rep",
-    description: "Senior rep? Nah, she's the mic-drop at ACM BMU",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/image-6.png",
-    linkedinUrl: "#",
-    mailUrl: "mailto:sejal.gupta.23cse@bmu.edu.in",
-    level: "OG",
-    department: "Membership Chair"
-  },
-  {
-    name: "Vanshita Mehta",
-    role: "Secretary",
-    description: "Minutes of meeting? More like seconds of Jugaad",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/image-7.png",
-    linkedinUrl: "#",
-    mailUrl: "mailto:vanshita.mehta.23cse@bmu.edu.in",
-    level: "OG",
-    department: "Club Secretary"
-  },
-  {
-    name: "Gaurav Ghosh",
-    role: "Webmaster",
-    description: "With great power comes great commit history",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/image-5.png",
-    linkedinUrl: "#",
-    mailUrl: "mailto:gaurav.ghosh.23cse@bmu.edu.in",
-    level: "OG",
-    department: "Webmaster"
-  },
-  {
-    name: "Namandeep Singh",
-    role: "Technical",
-    description: "Turning curiosity into algorithms",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9931.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:namandeep.singh.24cse@bmu.edu.in",
-    level: "executive",
-    department: "Technical"
-  },
-  {
-    name: "Mehul Vig",
-    role: "Technical",
-    description: "Where creativity meets code, that's where I play.",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9904.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:mehul.vig.24cse@bmu.edu.in",
-    level: "executive",
-    department: "Technical"
-  },
-  {
-    name: "Vedansh Mathur",
-    role: "Operations",
-    description: "Expectations end here",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9925.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:vedansh.mathur.24cse@bmu.edu.in",
-    level: "executive",
-    department: "Operations"
-  },
-  {
-    name: "Vanshika Singh",
-    role: "Operations",
-    description: "Where planning meets perfection",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9918.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:vanshika.singh.24cse@bmu.edu.in",
-    level: "executive",
-    department: "Operations"
-  },
-  {
-    name: "Roushan Kumar Singh",
-    role: "Operations",
-    description: "Precision.Reliability,Results",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9940.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:roushan.singh.24cse@bmu.edu.in",
-    level: "executive",
-    department: "Operations"
-  },
-  {
-    name: "Manasvi Bansal",
-    role: "Workshop",
-    description: "Bridging minds and mics - making ideas unforgettable.",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9923.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:manasvi.bansal.24cse@bmu.edu.in",
-    level: "executive",
-    department: "Education"
-  },
-  {
-    name: "Harshul Saini",
-    role: "Workshop",
-    description: "Crafting knowledge through hands-on experiences",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9929.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:harshul.saini.24cse@bmu.edu.in",
-    level: "executive",
-    department: "Education"
-  },
-  {
-    name: "Parth Bansal",
-    role: "Design",
-    description: "Designing ideas into reality.",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9936-1.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:parth.bansal.24cse@bmu.edu.in",
-    level: "executive",
-    department: "Creative"
-  },
-  {
-    name: "Ved Khandelwal",
-    role: "Design",
-    description: "Creating beyond the obvious.",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9937.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:ved.khandelwal.24cse@bmu.edu.in",
-    level: "executive",
-    department: "Creative"
-  },
-  {
-    name: "Parth Sharma",
-    role: "Content",
-    description: "Crafting stories that resonate and inspire",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9920.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:parth.sharma.24cse@bmu.edu.in",
-    level: "executive",
-    department: "Creative"
-  },
-  {
-    name: "Rishika Bhati",
-    role: "Video Editor",
-    description: "I turn chaos into cinematic gold",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9916.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:rishika.bhati.24cse@bmu.edu.in",
-    level: "executive",
-    department: "Creative"
-  },
-  {
-    name: "Neha",
+    name: "Shreya Chaudhary",
     role: "Marketing & Outreach",
-    description: "Building bridges between innovation and impact",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9943.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:neha.24cse@bmu.edu.in",
+    description: "Subah reel dekho, shaam ko reel banao, raat ko existential crisis face karo!!",
+    src: `${TEAM_PHOTOS_URL}/shreya-chaudhary.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/shreya-chaudhary-140a15365/",
+    mailUrl: "mailto:shreya.chaudhary.25cse@bmu.edu.in",
     level: "executive",
     department: "Marketing"
   },
   {
-    name: "Sneha Gupta",
+    name: "Shambhavi Tandon",
     role: "Marketing & Outreach",
-    description: "Where content meets clarity",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9946.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:sneha.gupta.24cse@bmu.edu.in",
+    description: "Pehle ye decide kro camera kiska use hoga — ashish ka ya mera!",
+    src: `${TEAM_PHOTOS_URL}/shambhavi-tandon.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/shambhavi-tandon-042022438/",
+    mailUrl: "mailto:shambhavi.tandon.25cse@bmu.edu.in",
     level: "executive",
     department: "Marketing"
   },
   {
-    name: "Manish Sihag",
+    name: "Ansh Garg",
     role: "Marketing & Outreach",
-    description: "From Scrolls to Strategy",
-    src: "https://associationcomputingmachinery.wordpress.com/wp-content/uploads/2025/09/img_9933.jpg?w=2046",
-    linkedinUrl: "#",
-    mailUrl: "mailto:manish.sihag.24cse@bmu.edu.in",
+    description: "Part time marketer, but full time hype officer!",
+    src: `${TEAM_PHOTOS_URL}/ansh-garg.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/ansh-garg-tech/",
+    mailUrl: "mailto:ansh.garg.25cse@bmu.edu.in",
     level: "executive",
     department: "Marketing"
+  },
+  {
+    name: "Harnoor Kaur",
+    role: "Marketing & Outreach",
+    description: "Team me nayi hoon, par vibe already Pro level hai!",
+    src: `${TEAM_PHOTOS_URL}/harnoor-kaur.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/harnoor-kaur-1663673b3/",
+    mailUrl: "mailto:harnoor.kaur.26cse@bmu.edu.in",
+    level: "executive",
+    department: "Marketing"
+  },
+  {
+    name: "Aparna",
+    role: "Video Editing",
+    description: "Bulane ke baad aati hoon, par bolne ke baad sabko silent mode pe daal deti hoon.",
+    src: `${TEAM_PHOTOS_URL}/aparna.jpg`,
+    linkedinUrl: "https://www.linkedin.com/in/aparna-bhardwaj-412a54392/",
+    mailUrl: "mailto:aparna.25cse@bmu.edu.in",
+    level: "executive",
+    department: "Creative"
   },
 ];
 
