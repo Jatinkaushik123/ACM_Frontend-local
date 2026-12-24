@@ -35,7 +35,7 @@ export default function Navbar({
       <nav
         className={`navbar fixed left-1/2 top-3 -translate-x-1/2 z-50
         transition-all duration-[800ms] ease-[cubic-bezier(0.77,0,0.175,1)]
-        ${isExpanded ? "w-[calc(100%-14rem)] px-4 py-2" : "w-[50px] px-2 py-1"}
+        ${isExpanded ? "w-[calc(100%-2rem)] md:w-[calc(100%-14rem)] px-4 py-2" : "w-[50px] px-2 py-1"}
         ${
           isHome
             ? isScrolled

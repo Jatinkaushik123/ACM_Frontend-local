@@ -56,6 +56,14 @@
     overflow: hidden;
 }
 
+@media (width < 48rem) {
+    .hero.home-hero {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+}
+
 .hero-background-grid {
     position: absolute;
     top: 0;
