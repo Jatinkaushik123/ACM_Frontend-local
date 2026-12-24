@@ -46,7 +46,7 @@ export default function Home() {
   return (
     <>
       <div
-        className="min-h-[60vh] md:min-h-screen hero relative overflow-hidden"
+        className="home-hero md:min-h-screen hero relative overflow-hidden"
         style={{
           borderBottomLeftRadius: `${borderRadius}px`,
           borderBottomRightRadius: `${borderRadius}px`,
@@ -69,7 +69,7 @@ export default function Home() {
           })}
         </div>
         {/* Main Content */}
-        <div className="relative z-10 flex flex-col items-center justify-center min-h-[60vh] md:min-h-screen px-4 py-6 md:py-8">
+        <div className="relative z-10 flex flex-col items-center justify-center max-md:flex-1 md:min-h-screen px-4 pt-20 pb-6 md:py-8">
           <div className="text-center max-w-4xl mx-auto">
             <h1
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white animate-fade-in-down leading-tight"
@@ -83,48 +83,6 @@ export default function Home() {
             >
               Student Chapter
             </h1>
-            <h4
-              className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-medium text-white mt-4 md:mt-6 animate-fade-in-up px-4"
-              style={{ animationDelay: "0.6s" }}
-            >
-              Advancing Computing as a Science & Profession.
-            </h4>
-            
-            {/* Social Media Links - Mobile view (below text) */}
-            <div className="md:hidden flex justify-center space-x-6 mt-6 animate-fade-in-up" style={{ animationDelay: "0.8s" }}>
-              <a
-                href="https://www.linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white hover:text-gray-300 transition-colors"
-              >
-                <FaLinkedin className="w-6 h-6" />
-              </a>
-              <a
-                href="https://www.instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white hover:text-gray-300 transition-colors"
-              >
-                <FaInstagram className="w-6 h-6" />
-              </a>
-              <a
-                href="https://www.youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white hover:text-gray-300 transition-colors"
-              >
-                <FaYoutube className="w-6 h-6" />
-              </a>
-              <a
-                href="https://www.twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white hover:text-gray-300 transition-colors"
-              >
-                <FaTwitter className="w-6 h-6" />
-              </a>
-            </div>
           </div>
         </div>
 
@@ -168,14 +126,51 @@ export default function Home() {
           </a>
         </div>
 
-        {/* Scroll indicator */}
-        <div
-          className="absolute bottom-6 sm:bottom-10 text-center w-full animate-fade-in-up cursor-pointer px-4"
-          style={{ animationDelay: "0.8s" }}
-          onClick={handleScrollDown}
-        >
-          <p className="text-white mb-2 text-sm sm:text-base">Scroll to dive into ACM BMU</p>
-          <ChevronDown className="w-5 h-5 sm:w-6 sm:h-6 text-white mx-auto animate-bounce-slow" />
+        <div className="relative z-20 w-full text-center md:absolute md:bottom-10">
+          {/* Social Media Links - Mobile view */}
+          <div className="md:hidden flex justify-center space-x-6 mb-4 animate-fade-in-up" style={{ animationDelay: "0.8s" }}>
+            <a
+              href="https://www.linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-gray-300 transition-colors"
+            >
+              <FaLinkedin className="w-6 h-6" />
+            </a>
+            <a
+              href="https://www.instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-gray-300 transition-colors"
+            >
+              <FaInstagram className="w-6 h-6" />
+            </a>
+            <a
+              href="https://www.youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-gray-300 transition-colors"
+            >
+              <FaYoutube className="w-6 h-6" />
+            </a>
+            <a
+              href="https://www.twitter.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-gray-300 transition-colors"
+            >
+              <FaTwitter className="w-6 h-6" />
+            </a>
+          </div>
+          <button
+            type="button"
+            className="animate-fade-in-up cursor-pointer px-4"
+            style={{ animationDelay: "0.8s" }}
+            onClick={handleScrollDown}
+          >
+            <span className="block text-white mb-2 text-sm sm:text-base">Scroll to dive into ACM BMU</span>
+            <ChevronDown className="w-5 h-5 sm:w-6 sm:h-6 text-white mx-auto animate-bounce-slow" />
+          </button>
         </div>
       </div>
 
