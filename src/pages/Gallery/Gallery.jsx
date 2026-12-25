@@ -136,39 +136,38 @@ const Gallery = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      {/* <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 text-white">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="relative container mx-auto px-6 py-20">
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="flex items-center justify-center mb-6">
-              <Grid className="mr-4 text-blue-400" size={48} />
-              <h1 className="text-5xl md:text-6xl font-bold">Gallery</h1>
+      <section className="relative mx-6 mt-6 overflow-hidden rounded-3xl bg-slate-900 text-white sm:mx-10 lg:mx-12">
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 animate-pulse bg-[linear-gradient(45deg,transparent_25%,rgba(59,130,246,0.05)_50%,transparent_75%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(59,130,246,0.1),transparent_50%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(99,102,241,0.1),transparent_50%)]" />
+        </div>
+
+        <div className="relative z-10 px-6 py-14 text-center sm:px-8 md:py-20">
+          <div className="mx-auto max-w-4xl">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm">
+              <Grid className="h-4 w-4" />
+              ACM BMU Memories
             </div>
-            <p className="text-xl md:text-2xl text-slate-300 mb-8 leading-relaxed">
-              Moments that matter, memories that last forever
+
+            <h1 className="mb-5 text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
+              Moments That Matter
+              <span className="block text-blue-300">Memories That Last</span>
+            </h1>
+
+            <p className="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg md:text-xl">
+              A look back at the people, projects, and experiences that bring our community together.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mt-12">
-               <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20">
-                <div className="text-3xl font-bold text-blue-400 mb-2">{galleryImages.length}</div>
-                <div className="text-white">Total Images</div>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20">
-                <div className="text-3xl font-bold text-green-400 mb-2">{eventNames.length}</div>
-                <div className="text-white">Events Covered</div>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20">
-                <div className="text-3xl font-bold text-yellow-400 mb-2">5+</div>
-                <div className="text-white">Years of Memories</div>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20">
-                <div className="text-3xl font-bold text-purple-400 mb-2">∞</div>
-                <div className="text-white">Stories Captured</div>
-              </div> 
+
+            <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
+              <GalleryMetric icon={ImageIcon} value={galleryImages.length} label="Photos" />
+              <GalleryMetric icon={Calendar} value={eventNames.length} label="Events" />
+              <GalleryMetric icon={Grid} value="5+" label="Years of Memories" />
+              <GalleryMetric icon={ImageIcon} value="∞" label="Stories Captured" />
             </div>
           </div>
         </div>
-      </div> */}
+      </section>
 
       <div className="container mx-auto px-6 py-12 ">
         {/* Gallery Title */}
@@ -236,6 +235,16 @@ const Gallery = () => {
           display: none;
         }
       `}</style>
+    </div>
+  )
+}
+
+function GalleryMetric({ icon: Icon, value, label }) {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 transition-colors duration-300 hover:bg-white/10 sm:p-6">
+      <Icon className="mx-auto mb-2 h-6 w-6 text-blue-300 sm:mb-3 sm:h-8 sm:w-8" />
+      <div className="mb-1 text-xl font-bold text-white sm:text-2xl md:text-3xl">{value}</div>
+      <div className="text-xs font-medium text-white/70 sm:text-sm">{label}</div>
     </div>
   )
 }
